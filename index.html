@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061329">
+<title>For Sreoshi | A Little Universe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#061329;
+  --panel:#102849;
+  --gold:#d8c18e;
+  --white:#f5f5f2;
+  --muted:#a9bad4;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+button{font:inherit;cursor:pointer}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{
+  position:absolute;
+  background:#fff;
+  border-radius:50%;
+  box-shadow:0 0 4px 1px rgba(255,255,255,.65),
+             0 0 10px 2px rgba(157,202,255,.38),
+             0 0 18px 4px rgba(216,193,142,.18);
+  animation:twinkle 3s ease-in-out infinite alternate;
+  will-change:opacity,transform,filter;
+}
+@keyframes twinkle{
+  0%{opacity:.2;transform:scale(.72);filter:brightness(.8)}
+  55%{opacity:.72;filter:brightness(1.15)}
+  100%{opacity:1;transform:scale(1.25);filter:brightness(1.5)}
+}
+section{
+  position:relative;
+  z-index:1;
+  padding:90px 22px;
+}
+.container{max-width:850px;margin:auto}
+.eyebrow{
+  color:var(--gold);
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:11px;
+  text-align:center;
+  margin-bottom:20px;
+}
+h1,h2,h3,.serif{
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+}
+h2{
+  font-size:clamp(30px,6vw,48px);
+  text-align:center;
+  margin-bottom:22px;
+}
+.gold{color:var(--gold)}
+.subtitle{
+  text-align:center;
+  color:var(--muted);
+  line-height:1.9;
+  max-width:570px;
+  margin:auto;
+}
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:30px;
+}
+.hero h1{
+  font-size:clamp(55px,12vw,100px);
+  line-height:1.1;
+  margin:18px 0;
+}
+.hero h1 span{
+  color:var(--gold);
+  text-shadow:0 0 8px rgba(216,193,142,.45),0 0 22px rgba(216,193,142,.28),0 0 42px rgba(216,193,142,.16);
+}
+h2{
+  text-shadow:0 0 14px rgba(216,193,142,.12);
+}
+.gold{
+  text-shadow:0 0 9px rgba(216,193,142,.22);
+}
+.eyebrow{
+  text-shadow:0 0 10px rgba(216,193,142,.22);
+}
+.event h3{
+  text-shadow:0 0 12px rgba(216,193,142,.25);
+}
+.btn.primary{
+  box-shadow:0 0 12px rgba(216,193,142,.18),0 0 28px rgba(216,193,142,.10);
+}
+.btn.primary:hover{
+  box-shadow:0 0 18px rgba(216,193,142,.38),0 0 38px rgba(216,193,142,.20);
+}
+@media (prefers-reduced-motion:reduce){
+  .star{animation:none;opacity:.7}
+}
+.tagline{
+  color:var(--muted);
+  line-height:2;
+  margin:20px auto 35px;
+}
+.btn{
+  border:1px solid var(--gold);
+  color:var(--gold);
+  background:transparent;
+  border-radius:50px;
+  padding:14px 25px;
+  transition:.3s;
+}
+.btn:hover{
+  background:var(--gold);
+  color:var(--bg);
+  transform:translateY(-3px);
+}
+.primary{background:var(--gold);color:var(--bg)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.scroll{
+  display:block;
+  margin-top:60px;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+}
+.card{
+  background:linear-gradient(145deg,#102849,#091a34);
+  border:1px solid rgba(216,193,142,.2);
+  border-radius:20px;
+  padding:30px;
+  margin-top:30px;
+}
+.card p{color:var(--muted);line-height:1.9}
+.timeline{
+  margin-top:50px;
+  border-left:1px solid var(--gold);
+  padding-left:30px;
+}
+.event{position:relative;margin-bottom:40px}
+.event:before{
+  content:'';
+  position:absolute;
+  left:-36px;
+  top:7px;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 15px var(--gold);
+}
+.event h3{color:var(--gold);font-size:24px;margin-bottom:10px}
+.event p{color:var(--muted);line-height:1.9}
+.interactive{text-align:center;background:rgba(16,40,73,.55)}
+.chocolate{
+  font-size:75px;
+  margin:25=3px;
+  display:inline-block;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+  50%{transform:translateY(-12px) rotate(5deg)}
+}
+.quiz-options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:30px auto;
+  max-width:550px;
+}
+.quiz-options button{
+  padding:18px;
+  border:1px solid #35547c;
+  border-radius:12px;
+  background:#102849;
+  color:white;
+}
+.quiz-options button:hover{border-color:var(--gold)}
+#quizResult,#chocoResult{color:var(--gold);margin-top:20px;line-height:1.8}
+.letter{
+  background:#102849;
+  border:1px solid rgba(216,193,142,.3);
+  border-radius:20px;
+  padding:clamp(25px,6vw,55px);
+  line-height:2;
+  color:#d6dfed;
+  margin-top:35px;
+}
+.letter p{margin-bottom:20px}
+.proposal{padding-bottom:120px;text-align:center}
+.proposal-box{
+  background:linear-gradient(145deg,#122f55,#091a34);
+  border:1px solid rgba(216,193,142,.35);
+  padding:45px 25px;
+  border-radius:22px;
+  margin-top:35px;
+}
+.proposal-buttons{
+  display:flex;
+  gap:15px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+#response{margin-top:30px;color:var(--gold);line-height:1.8}
+.reveal{
+  opacity:0;
+  transform:translateY(25px);
+  transition:.8s;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+footer{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  padding:30px;
+  color:#7e91ae;
+  font-size:12px;
+  letter-spacing:2px;
+}
+@media(max-width:500px){
+  section{padding:70px 20px}
+  .quiz-options{grid-template-columns:1fr}
+  .card{padding:23px}
+}
+</style>
+</head>
+
+<body>
+<div id="stars"></div>
+
+<!-- OPENING -->
+<section class="hero">
+  <div>
+    <div class="eyebrow">December 07 · A little something</div>
+    <h1>Hi,<br><span>Sreoshi.</span></h1>
+    <p class="tagline">
+      Five years. Countless little moments.<br>
+      And one girl who still hasn't realised<br>
+      how special she is.
+    </p>
+    <button class="btn primary" onclick="startJourney()">
+      Open your little surprise ✨
+    </button>
+    <span class="scroll">MADE WITH A LITTLE TOO MUCH THOUGHT ↓</span>
+  </div>
+</section>
+
+<!-- BEGINNING -->
+<section id="journey">
+<div class="container reveal">
+  <div class="eyebrow">Chapter 01</div>
+  <h2>Where it all began.</h2>
+  <p class="subtitle">
+    Some stories begin with grand gestures.
+    Ours began with something much simpler.
+  </p>
+  <div class="card">
+    <h3 class="serif gold" style="font-size:27px;margin-bottom:15px">
+      One school bus. One glance.
+    </h3>
+    <p>
+      Class 8 and class 7. A school bus.
+      And somehow, among all those ordinary faces,
+      there was one that stood out.
+    </p>
+    <br>
+    <p>
+      It took me approximately ONE MONTH to memorise
+      your name. Yes, one entire month.
+    </p>
+    <br>
+    <p class="gold">
+      Your name was apparently harder than my entire school syllabus. 😂
+    </p>
+  </div>
+</div>
+</section>
+
+<!-- MEMORIES -->
+<section>
+<div class="container reveal">
+  <div class="eyebrow">Chapter 02</div>
+  <h2>Little pieces of forever.</h2>
+  <p class="subtitle">Five years, collected in a few beautiful moments.</p>
+
+  <div class="timeline">
+    <div class="event">
+      <h3>The school bus era</h3>
+      <p>
+        The beginning. Neither of us knew how many memories
+        would come from that ordinary journey.
+      </p>
+    </div>
+
+    <div class="event">
+      <h3>September 4, 2025</h3>
+      <p>
+        A rainy evening. An empty street.
+        A cafe shelter. The rain doing its own thing,
+        while we forgot about everything else for a little while.
+        <br><br>
+        Some memories don't need photographs.
+      </p>
+    </div>
+
+    <div class="event">
+      <h3>December 7, 2026</h3>
+      <p>
+        Another birthday. Another year of you being you.
+        And one more reason to be grateful that our paths crossed.
+      </p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- DANCING -->
+<section class="interactive">
+<div class="container reveal">
+  <div class="eyebrow">A little appreciation</div>
+  <h2>To the girl who danced.</h2>
+  <div style="font-size:65px;margin:25px">💃</div>
+  <p class="subtitle">
+    I know studies took priority, and you had to leave
+    something you once loved.
+    <br><br>
+    But I hope you never forget that the dancer in you
+    is still there. Maybe she's just waiting for the
+    right song and the right day.
+    <br><br>
+    And honestly? I hope I get to see you dance again someday.
+  </p>
+</div>
+</section>
+
+<!-- CHOCOLATE -->
+<section>
+<div class="container reveal interactive">
+  <div class="eyebrow">Official Panda department</div>
+  <h2>Emergency dark chocolate supply.</h2>
+  <div class="chocolate">🍫</div>
+  <p class="subtitle">
+    Because every special girl deserves a chocolate.
+    Especially one with questionable levels of cuteness.
+  </p>
+  <br>
+  <button class="btn primary" onclick="chocolate()">
+    Claim your dark chocolate
+  </button>
+  <p id="chocoResult"></p>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section class="interactive">
+<div class="container reveal">
+  <div class="eyebrow">A very serious investigation</div>
+  <h2>How well do you know Panda?</h2>
+  <p class="subtitle">Question 1: What is the correct way to handle Panda?</p>
+
+  <div class="quiz-options">
+    <button onclick="answer(0)">A. Give her a lecture</button>
+    <button onclick="answer(1)">B. Give her dark chocolate</button>
+    <button onclick="answer(2)">C. Compliment her smile</button>
+    <button onclick="answer(3)">D. All of the above, obviously</button>
+  </div>
+  <p id="quizResult"></p>
+</div>
+</section>
+
+<!-- APPRECIATION -->
+<section>
+<div class="container reveal">
+  <div class="eyebrow">Chapter 03</div>
+  <h2>Things I notice about you.</h2>
+
+  <div class="card">
+    <p>
+      Your smile. That ridiculously adorable smile.
+      The kind that deserves its own appreciation committee.
+    </p>
+    <br>
+    <p>
+      Your heart. There is something genuinely beautiful
+      about the person you are.
+    </p>
+    <br>
+    <p>
+      Your hair. That beautiful dark-brown tint,
+      the way it falls, the way it moves.
+      I don't think I need to explain this one.
+    </p>
+    <br>
+    <p class="gold">
+      And yes, Panda, you are still ridiculously cute and for me you will always be. 🐼
+    </p>
+  </div>
+</div>
+</section>
+
+<!-- LETTER -->
+<section>
+<div class="container reveal">
+  <div class="eyebrow">Something from me</div>
+  <h2>A letter for you.</h2>
+
+  <div class="letter">
+    <p>Dear Sreoshi,</p>
+
+    <p>
+      Five years ago, I had no idea that a girl I saw
+      on a school bus would become such a beautiful
+      part of my life.
+    </p>
+
+    <p>
+      We were younger then. Life was simpler.
+      And somehow, without even realising it,
+      we collected so many little memories.
+    </p>
+
+    <p>
+      Now school is coming to an end.
+      The familiar corridors, the everyday routines,
+      the possibility of seeing each other so easily...
+      all of that might change.
+    </p>
+
+    <p>
+      But I don't want to make this a sad goodbye.
+      I don't want our story to be remembered only
+      for the places where we used to meet.
+    </p>
+
+    <p>
+      I want you to keep smiling.
+      I want you to dance again whenever your heart
+      feels like it. I want you to enjoy your favourite
+      dark chocolate and have countless beautiful days.
+    </p>
+
+    <p>
+      And whenever life gets busy, I hope you remember
+      that there is someone who genuinely wishes
+      the best for you.
+    </p>
+
+    <p>
+      Happy 17th birthday, Sreoshi.
+      Stay wonderful. Stay you.
+    </p>
+
+    <p class="gold serif" style="font-size:25px">
+      With a little extra affection,<br>
+      Your favourite troublemaker.
+    </p>
+  </div>
+</div>
+</section>
+
+<!-- PROPOSAL -->
+<section class="proposal">
+<div class="container reveal">
+  <div class="eyebrow">One last little question</div>
+
+  <div class="proposal-box">
+    <div style="font-size:40px;margin-bottom:20px">🌙</div>
+
+    <h2>What if we didn't leave<br>our story here?</h2>
+
+    <p class="subtitle">
+      I don't know exactly what the future has planned.
+      And I don't want to make promises about things
+      neither of us can control.
+      <br><br>
+      But if I could choose one person I'd like to
+      discover a little more of life with...
+      I think you already know my answer.
+      <br><br>
+      So, Sreoshi, would you like to give
+      <span class="gold">us</span> a chance?
+    </p>
+
+    <div class="proposal-buttons">
+      <button class="btn primary" onclick="choose('YES')">
+        Maybe we should. 💙
+      </button>
+
+      <button class="btn" onclick="choose('NO')">
+        I think we're better this way.
+      </button>
+    </div>
+
+    <p id="response"></p>
+  </div>
+</div>
+</section>
+
+<footer>
+  MADE WITH CARE · FOR SREOSHI · 07.12.2026
+  <br><br>
+  Some moments deserve their own little universe.
+</footer>
+
+<script>
+
+// GOOGLE APPS SCRIPT URL
+const ENDPOINT =
+'https://script.google.com/macros/s/AKfycbwIjSzKzLKuKXiVzdSRVQ2ozrKGcD4cqnxqWCd10VEPynahWZ9MvA-5TBFBM6qJAdzi-A/exec';
+
+// STARS
+const stars = document.getElementById('stars');
+
+for(let i=0;i<100;i++){
+  const star=document.createElement('div');
+  star.className='star';
+  star.style.left=Math.random()*100+'%';
+  star.style.top=Math.random()*100+'%';
+  star.style.width=(Math.random()*2+1)+'px';
+  star.style.height=star.style.width;
+  star.style.animationDelay=Math.random()*3+'s';
+  star.style.animationDuration=(2.2+Math.random()*3.8)+'s';
+  star.style.opacity=(.35+Math.random()*.65).toFixed(2);
+  stars.appendChild(star);
+}
+
+// SCROLL ANIMATIONS
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+  observer.observe(el);
+});
+
+// OPEN JOURNEY
+function startJourney(){
+  document.getElementById('journey')
+    .scrollIntoView({behavior:'smooth'});
+}
+
+// CHOCOLATE
+function chocolate(){
+  document.getElementById('chocoResult').innerHTML=
+  '🍫 One dark chocolate delivered!<br>'+
+  'Payment accepted: one of your adorable smiles.';
+}
+
+// QUIZ
+function answer(n){
+  const result=document.getElementById('quizResult');
+
+  if(n===3){
+    result.innerHTML=
+    'Correct! You clearly know your worth. 😂🐼';
+  }else{
+    result.innerHTML=
+    'Incorrect. Please consult the Panda handbook. 😂';
+  }
+}
+
+// PROPOSAL
+let responseSubmitted=false;
+
+async function choose(choice){
+
+  if(responseSubmitted)return;
+
+  const result=document.getElementById('response');
+  const buttons=document.querySelectorAll('.proposal-buttons button');
+
+  responseSubmitted=true;
+  buttons.forEach(b=>b.disabled=true);
+
+  result.innerHTML=choice==='YES'
+    ? '💙 That just made someone very, very happy. Let’s take things one beautiful step at a time.'
+    : '🤍 Thank you for being honest. You will always deserve kindness, happiness and respect.';
+
+  try{
+
+    await fetch(ENDPOINT,{
+      method:'POST',
+      mode:'no-cors',
+      body:JSON.stringify({
+        choice:choice,
+        person:'Sreoshi',
+        date:new Date().toISOString()
+      })
+    });
+
+    console.log('Submission attempted. Check Google Sheets to verify.');
+
+  }catch(error){
+
+    console.error(error);
+
+    result.innerHTML+=' <br>There may have been a problem sending the response.';
+
+    responseSubmitted=false;
+    buttons.forEach(b=>b.disabled=false);
+  }
+}
+
+</script>
+</body>
+</html>
