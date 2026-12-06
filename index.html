@@ -238,6 +238,32 @@ footer{
   .quiz-options{grid-template-columns:1fr}
   .card{padding:23px}
 }
+
+/* Only the chocolate section */
+.chocolate-card {
+  background: linear-gradient(
+    145deg,
+    rgba(18, 43, 77, 0.95),
+    rgba(9, 26, 52, 0.95)
+  );
+
+  border: 1px solid rgba(216, 193, 142, 0.3);
+  border-radius: 28px;
+
+  padding: 45px 35px;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+@media (max-width: 500px) {
+  .chocolate-card {
+    padding: 35px 20px;
+    border-radius: 22px;
+  }
+}
 </style>
 </head>
 
@@ -351,7 +377,7 @@ footer{
 
 <!-- CHOCOLATE -->
 <section>
-<div class="container reveal interactive">
+<div class="container reveal interactive chocolate-card">
   <div class="eyebrow">Official Panda department</div>
   <h2>Emergency dark chocolate supply.</h2>
   <div class="chocolate">🍫</div>
